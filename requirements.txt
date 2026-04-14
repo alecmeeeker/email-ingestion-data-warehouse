@@ -1,0 +1,30 @@
+# Email Ingestion Data Warehouse - Dependencies
+# Python 3.10+ required
+
+# Database
+psycopg2-binary>=2.9.9
+pgvector>=0.2.5
+
+# Gmail API
+google-auth>=2.27.0
+google-auth-oauthlib>=1.2.0
+google-api-python-client>=2.116.0
+
+# Embedding model (CPU-optimized, no GPU required)
+sentence-transformers>=2.3.1
+torch>=2.1.0
+
+# HTTP requests for LLM API
+requests>=2.31.0
+
+# Progress bars
+tqdm>=4.66.1
+
+# Optional: Enhanced email parsing
+beautifulsoup4>=4.12.3
+lxml>=5.1.0
+
+# Development dependencies (optional)
+# pytest>=7.4.0
+# black>=24.1.0
+# ruff>=0.1.0

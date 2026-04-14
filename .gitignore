@@ -1,0 +1,86 @@
+# Credentials - NEVER commit these
+.env
+.env.save
+.env.local
+.env.*.local
+**/service-account-key.json
+**/service-account*.json
+**/token.json
+**/credentials.json
+**/*-credentials.json
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+venv/
+ENV/
+.venv/
+env/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Testing
+.coverage
+htmlcov/
+.pytest_cache/
+.tox/
+
+# Logs
+*.log
+logs/
+participant_extraction.log
+
+# Database
+*.db
+*.sqlite3
+
+# Generated/Large files
+entity_kb/
+files/
+documentation_output*/
+*.pkl
+*.pickle
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Temporary
+tmp/
+temp/
+*.tmp
+
+# Model cache (large)
+.cache/
+models/
+*.bin
+*.safetensors

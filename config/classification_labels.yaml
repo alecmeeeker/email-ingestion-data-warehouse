@@ -1,0 +1,161 @@
+# Email Classification Taxonomy
+# Originally developed for Bushwick Daily's AI-powered newsroom
+#
+# These 16 categories cover the full spectrum of emails received by a
+# local news organization, from story leads to financial receipts.
+
+labels:
+  # Editorial / Journalism
+  - name: editorial_collaboration
+    description: Collaboration requests for editorial content
+    examples:
+      - Joint reporting projects
+      - Content partnerships
+      - Editorial consultations
+
+  - name: freelance_pitch
+    description: Story pitches from freelance writers
+    examples:
+      - Article proposals
+      - Photo essay pitches
+      - Column submissions
+
+  - name: story_lead_or_tip
+    description: News tips and leads from sources
+    examples:
+      - Anonymous tips
+      - Source referrals
+      - Story suggestions from readers
+
+  - name: opinion_or_letter_to_editor
+    description: Op-eds and letters to the editor
+    examples:
+      - Opinion pieces
+      - Reader responses
+      - Community perspectives
+
+  # Press / PR
+  - name: press_release
+    description: Official press releases from organizations
+    examples:
+      - Government announcements
+      - Corporate news
+      - Non-profit updates
+
+  - name: community_event_listing
+    description: Event announcements for community calendars
+    examples:
+      - Local events
+      - Art openings
+      - Community meetings
+
+  # Business
+  - name: strategic_partnership
+    description: Business partnership and collaboration proposals
+    examples:
+      - Sponsorship inquiries
+      - Content syndication
+      - Platform partnerships
+
+  - name: sales_or_advertising_inquiry
+    description: Sales pitches and advertising inquiries
+    examples:
+      - Ad space inquiries
+      - Promotional partnerships
+      - Marketing proposals
+
+  - name: legal_or_corporate
+    description: Legal notices and corporate communications
+    examples:
+      - Legal requests
+      - DMCA notices
+      - Corporate correspondence
+
+  # Administrative
+  - name: human_resources
+    description: HR matters and job applications
+    examples:
+      - Job applications
+      - Employment inquiries
+      - Benefits information
+
+  - name: financial_admin
+    description: Financial records, receipts, and invoices
+    examples:
+      - Bank statements
+      - Payment receipts
+      - Expense reports
+
+  - name: internal_communication
+    description: Internal team communications
+    examples:
+      - Team updates
+      - Meeting notes
+      - Project coordination
+
+  # Other
+  - name: customer_service_or_feedback
+    description: Reader feedback and customer service
+    examples:
+      - Subscription issues
+      - Website feedback
+      - Reader complaints
+
+  - name: public_or_legal_notice
+    description: Public notices and legal announcements
+    examples:
+      - FOIL responses
+      - Public meeting notices
+      - Legal filings
+
+  - name: general_inquiry
+    description: General questions and miscellaneous
+    examples:
+      - Contact form submissions
+      - General questions
+      - Miscellaneous inquiries
+
+  - name: marketing_or_newsletter
+    description: Marketing emails and newsletters
+    examples:
+      - Email newsletters
+      - Promotional campaigns
+      - Marketing automation
+
+# Deterministic Rules
+# These rules bypass LLM classification for obvious cases, saving API costs
+deterministic_rules:
+  # Financial senders - auto-classify as financial_admin
+  financial_admin:
+    senders:
+      - "@td.com"
+      - "@venmo.com"
+      - "@cashapp.com"
+      - "@ubereats.com"
+      - "@doordash.com"
+      - "@uber.com"
+      - "@lyftmail.com"
+
+  # Tech services - auto-classify as general_inquiry
+  general_inquiry:
+    senders:
+      - "@github.com"
+      - "@patreon.com"
+      - "@discord.com"
+      - "@slack.com"
+
+  # Newswire - auto-classify as press_release
+  press_release:
+    domains:
+      - "globenewswire.com"
+      - "prnewswire.com"
+      - "businesswire.com"
+      - "cision.com"
+
+  # Marketing platforms - auto-classify as marketing_or_newsletter
+  marketing_or_newsletter:
+    domains:
+      - "mailchimp.com"
+      - "constantcontact.com"
+      - "substack.com"
+      - "buttondown.email"
